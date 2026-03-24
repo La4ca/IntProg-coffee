@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee ni L</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Coffee Menu</h1>
+<h3>♥ AVAILABLE EVERYDAY ♥</h3>
+
+<table id="menu">
+    <tr>
+        <th>Coffee</th>
+        <th>Size</th>
+        <th>Hot</th>
+        <th>Cold</th>
+    </tr>
+</table>
+
+<script>
+fetch("coffee.json")
+.then(response => response.json())
+.then(data => {
+    let table = document.getElementById("menu");
+
+    data.coffeeMenu.forEach(product => {
+        let row = table.insertRow();
+
+        row.insertCell().textContent = product.name;
+        row.insertCell().textContent = product.Size;
+        row.insertCell().textContent = product["Price Hot"];
+        row.insertCell().textContent = product["Price Cold"];
+    });
+});
+</script>
+
+</body>
+</html>
