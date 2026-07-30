@@ -1,21 +1,148 @@
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: rgb(231, 245, 216);
+/* ----------------------------------------------
+   Global reset & base
+------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fef9f9;          /* Very light pink-white */
+    color: #3d2c2c;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* ----------------------------------------------
+   Header
+------------------------------------------------- */
+header {
     text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+    border-radius: 60px 60px 30px 30px;
+    box-shadow: 0 8px 20px rgba(255, 105, 135, 0.2);
+    width: 100%;
+    max-width: 720px;
 }
 
-table{
-    margin: 20px auto;
-    border-collapse: collapse;
-    width: 50%;
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #a13d5a;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
 }
 
-th, td{
-    border: 1px solid #b773cc;
-    padding: 10px;
+.tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #7a4b5c;
+    background: rgba(255, 255, 255, 0.6);
+    display: inline-block;
+    padding: 0.3rem 1.8rem;
+    border-radius: 30px;
+    backdrop-filter: blur(2px);
+}
+
+/* ----------------------------------------------
+   Table
+------------------------------------------------- */
+main {
+    width: 100%;
+    max-width: 780px;
+    overflow-x: auto;
+    background: white;
+    padding: 1.5rem 1rem;
+    border-radius: 40px 40px 20px 20px;
+    box-shadow: 0 12px 30px rgba(200, 120, 140, 0.15);
+}
+
+#menu {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    font-size: 0.95rem;
+}
+
+#menu thead tr {
+    background: #ffb6c1;          /* Soft pink */
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+}
+
+#menu th {
+    padding: 1rem 0.8rem;
+    font-weight: 600;
+    color: #4d2a33;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    border: none;
+}
+
+#menu tbody tr {
+    background: white;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(255, 150, 180, 0.08);
+}
+
+#menu tbody tr:hover {
+    transform: scale(1.01);
+    background: #fff5f7;
+    box-shadow: 0 6px 16px rgba(255, 120, 160, 0.18);
+}
+
+#menu td {
+    padding: 0.9rem 0.8rem;
     text-align: center;
+    border: none;
+    border-bottom: 1px solid #ffe6ec;
+    font-weight: 400;
 }
 
-th{
-    background-color: rgb(180, 214, 247);
+#menu tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* First cell (coffee name) – slightly bolder */
+#menu td:first-child {
+    font-weight: 600;
+    color: #a13d5a;
+}
+
+/* Price columns – add ₱ sign */
+#menu td:nth-child(3)::before,
+#menu td:nth-child(4)::before {
+    content: "₱";
+    margin-right: 2px;
+    opacity: 0.7;
+}
+
+/* ----------------------------------------------
+   Responsive
+------------------------------------------------- */
+@media (max-width: 600px) {
+    header {
+        padding: 1rem 1.5rem;
+        border-radius: 30px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    #menu {
+        font-size: 0.85rem;
+    }
+    #menu th,
+    #menu td {
+        padding: 0.6rem 0.4rem;
+    }
 }

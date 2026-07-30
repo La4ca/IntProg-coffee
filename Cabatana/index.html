@@ -1,40 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Coffee ni L</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LC's Coffee </title>
+    <!-- Google Font for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+    <header>
+        <h1> Coffee </h1>
+        <p class="tagline">♥ AVAILABLE EVERYDAY ♥</p>
+    </header>
 
-<h1>Coffee Menu</h1>
-<h3>♥ AVAILABLE EVERYDAY ♥</h3>
+    <main>
+        <table id="menu">
+            <thead>
+                <tr>
+                    <th>Coffee</th>
+                    <th>Size</th>
+                    <th>Hot (₱)</th>
+                    <th>Cold (₱)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
 
-<table id="menu">
-    <tr>
-        <th>Coffee</th>
-        <th>Size</th>
-        <th>Hot</th>
-        <th>Cold</th>
-    </tr>
-</table>
-
-<script>
-fetch("coffee.json")
-.then(response => response.json())
-.then(data => {
-    let table = document.getElementById("menu");
-
-    data.coffeeMenu.forEach(product => {
-        let row = table.insertRow();
-
-        row.insertCell().textContent = product.name;
-        row.insertCell().textContent = product.Size;
-        row.insertCell().textContent = product["Price Hot"];
-        row.insertCell().textContent = product["Price Cold"];
-    });
-});
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
